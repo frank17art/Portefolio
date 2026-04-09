@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frank Laurel Kadji Fomekon — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+  /* ── ROOT ── */
+  :root {
+    --navy:   #0f1e33;
+    --navy2:  #162844;
+    --navy3:  #1e3a5f;
+    --accent: #4a9eff;
+    --gold:   #c9a84c;
+    --white:  #f5f7fa;
+    --muted:  #8fa3bb;
+    --card:   #162844cc;
+    --border: #2a4a6e;
+    --radius: 16px;
+    --font-display: 'Playfair Display', serif;
+    --font-body:    'DM Sans', sans-serif;
+    --font-mono:    'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(15,30,51,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #accueil {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, #1e3a5f55 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, #4a9eff11 0%, transparent 60%);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .hero-text { animation: fadeUp 0.9s ease both; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--navy3); border: 1px solid var(--border);
+    border-radius: 100px; padding: 0.4rem 1rem;
+    font-size: 0.78rem; font-family: var(--font-mono);
+    color: var(--accent); margin-bottom: 1.5rem;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-title {
+    font-size: 1rem; color: var(--muted);
+    margin-bottom: 1.5rem; min-height: 1.6rem;
+    font-family: var(--font-mono);
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+  .hero-desc {
+    color: #a8bdd4; font-size: 1rem; line-height: 1.8;
+    max-width: 480px; margin-bottom: 2.5rem;
+    animation: fadeUp 0.9s 0.4s ease both;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.9s 0.5s ease both; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 1.8rem; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: all 0.25s ease; font-family: var(--font-body);
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--navy);
+  }
+  .btn-primary:hover { background: #6db5ff; transform: translateY(-2px); box-shadow: 0 8px 30px #4a9eff44; }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ── HERO PHOTO ── */
+  .hero-photo-wrap {
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+  .photo-ring {
+    position: relative;
+    width: 340px; height: 340px;
+  }
+  .photo-ring::before {
+    content: '';
+    position: absolute; inset: -12px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, var(--accent), var(--gold), var(--accent)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    animation: spin 8s linear infinite;
+  }
+  .photo-ring::after {
+    content: '';
+    position: absolute; inset: -4px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+  }
+  .hero-photo {
+    width: 340px; height: 340px; border-radius: 50%;
+    object-fit: cover;
+    background: var(--navy3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; color: var(--muted);
+    border: 3px solid var(--navy2);
+    overflow: hidden;
+  }
+  .photo-placeholder {
+    width: 340px; height: 340px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy2), var(--navy3));
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 5rem; color: var(--accent); gap: 0.5rem;
+    border: 3px solid var(--navy3);
+  }
+  .photo-placeholder p { font-size: 0.75rem; color: var(--muted); font-family: var(--font-mono); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; position: relative; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--font-mono); font-size: 0.75rem;
+    color: var(--accent); letter-spacing: 0.2em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .section-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 2px; margin-bottom: 3rem;
+  }
+
+  /* ── À PROPOS ── */
+  #apropos { background: var(--navy2); }
+  .apropos-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 5rem; align-items: start;
+  }
+  .apropos-photo {
+    position: relative;
+  }
+  .apropos-img {
+    width: 100%; aspect-ratio: 4/5;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--navy3), var(--navy));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; color: var(--muted);
+    border: 1px solid var(--border); overflow: hidden;
+    object-fit: cover;
+  }
+  .apropos-img-placeholder {
+    width: 100%; aspect-ratio: 4/5;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--navy3), var(--navy));
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 4rem; color: var(--accent);
+    border: 1px solid var(--border); gap: 1rem;
+  }
+  .apropos-img-placeholder p { font-size: 0.7rem; color: var(--muted); font-family: var(--font-mono); }
+  .apropos-card {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--navy); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.2rem 1.5rem;
+    display: flex; gap: 1rem; align-items: center;
+    box-shadow: 0 20px 60px #00000044;
+  }
+  .apropos-card-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .apropos-card small { color: var(--muted); font-size: 0.75rem; }
+  .apropos-card strong { font-size: 1.1rem; font-family: var(--font-display); }
+  .apropos-content p { color: #a8bdd4; margin-bottom: 1.2rem; }
+  .qualites { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0; }
+  .qualite-tag {
+    background: var(--navy3); border: 1px solid var(--border);
+    border-radius: 100px; padding: 0.4rem 1rem;
+    font-size: 0.82rem; color: var(--accent);
+    font-family: var(--font-mono);
+    transition: all 0.2s;
+  }
+  .qualite-tag:hover { background: var(--accent); color: var(--navy); transform: translateY(-2px); }
+
+  /* ── TIMELINE ── */
+  .timeline { margin-top: 2rem; }
+  .timeline-item {
+    display: flex; gap: 1.5rem; margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute;
+    left: 18px; top: 44px; bottom: -16px;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item:last-child::before { display: none; }
+  .timeline-dot {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--navy3); border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; flex-shrink: 0; color: var(--accent);
+  }
+  .timeline-content { padding-top: 0.4rem; }
+  .timeline-year { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
+  .timeline-title { font-weight: 600; margin: 0.1rem 0; }
+  .timeline-sub { font-size: 0.85rem; color: var(--muted); }
+
+  /* ── COMPÉTENCES ── */
+  #competences { background: var(--navy); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.8rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px #4a9eff22; }
+  .skill-card-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--navy3), var(--accent)22);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1.2rem; color: var(--accent);
+  }
+  .skill-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 1rem; color: var(--white); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    font-family: var(--font-mono); font-size: 0.72rem;
+    background: var(--navy); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.25rem 0.6rem;
+    color: var(--muted);
+  }
+
+  /* ── PROJETS ── */
+  #projets { background: var(--navy2); }
+  .projets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .projet-card {
+    background: var(--navy); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex; flex-direction: column;
+  }
+  .projet-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px #00000066; border-color: var(--accent); }
+  .projet-img {
+    height: 180px;
+    background: linear-gradient(135deg, var(--navy3), var(--navy2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; color: var(--accent); position: relative;
+    overflow: hidden;
+  }
+  .projet-img::after {
+    content: 'Ajouter capture d\'écran';
+    position: absolute; bottom: 0.5rem; right: 0.5rem;
+    font-size: 0.65rem; font-family: var(--font-mono);
+    color: var(--muted); opacity: 0.6;
+  }
+  .projet-img img { width: 100%; height: 100%; object-fit: cover; }
+  .projet-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .projet-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+  .projet-tag {
+    font-size: 0.68rem; font-family: var(--font-mono);
+    background: var(--accent)22; border: 1px solid var(--accent)44;
+    color: var(--accent); border-radius: 100px; padding: 0.2rem 0.6rem;
+  }
+  .projet-body h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .projet-body p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; flex: 1; margin-bottom: 1.2rem; }
+  .projet-links { display: flex; gap: 0.8rem; }
+  .projet-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.8rem; color: var(--accent); text-decoration: none;
+    font-weight: 500; transition: color 0.2s;
+  }
+  .projet-link:hover { color: var(--gold); }
+
+  /* ── FORMATION ── */
+  #formation { background: var(--navy); }
+  .formation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .formation-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 2rem;
+    transition: all 0.3s; backdrop-filter: blur(10px);
+    position: relative; overflow: hidden;
+  }
+  .formation-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--accent), var(--gold));
+  }
+  .formation-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .formation-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent)33, var(--gold)22);
+    border: 1px solid var(--accent)44;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.2rem;
+  }
+  .formation-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .formation-card .ecole { color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .formation-card .annee { color: var(--muted); font-size: 0.8rem; font-family: var(--font-mono); margin-bottom: 1rem; }
+  .cours { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .cours-tag {
+    font-size: 0.72rem; background: var(--navy);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 0.2rem 0.6rem; color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  /* ── EXPÉRIENCE ── */
+  #experience { background: var(--navy2); }
+  .exp-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .exp-card {
+    background: var(--navy); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.8rem 2rem;
+    display: grid; grid-template-columns: auto 1fr auto;
+    gap: 1.5rem; align-items: start;
+    transition: all 0.3s;
+  }
+  .exp-card:hover { border-color: var(--accent); transform: translateX(6px); }
+  .exp-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--navy3), var(--accent)22);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; color: var(--accent); flex-shrink: 0;
+  }
+  .exp-card h3 { font-weight: 700; margin-bottom: 0.2rem; }
+  .exp-card .lieu { color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .exp-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+  .exp-date {
+    font-family: var(--font-mono); font-size: 0.75rem;
+    color: var(--muted); white-space: nowrap; padding-top: 0.2rem;
+  }
+  .exp-badge {
+    display: inline-block; margin-top: 0.8rem;
+    font-size: 0.7rem; font-family: var(--font-mono);
+    background: var(--accent)22; color: var(--accent);
+    border: 1px solid var(--accent)44; border-radius: 100px;
+    padding: 0.2rem 0.7rem;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
+  .contact-info h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .contact-info p { color: var(--muted); margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; color: var(--white);
+    padding: 0.9rem 1.2rem; border-radius: 10px;
+    border: 1px solid var(--border);
+    transition: all 0.2s; background: var(--card);
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateX(4px); }
+  .contact-link i { width: 20px; text-align: center; color: var(--accent); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+  .form-group input, .form-group textarea {
+    background: var(--navy2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.85rem 1rem;
+    color: var(--white); font-family: var(--font-body);
+    font-size: 0.9rem; transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent)22;
+  }
+  .form-group textarea { min-height: 120px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.82rem;
+    font-family: var(--font-mono);
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 2px; z-index: 200;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transform-origin: left; transform: scaleX(0);
+    transition: transform 0.1s;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; flex-direction: column; gap: 1rem; position: absolute; top: 100%; left: 0; right: 0; background: var(--navy2); padding: 2rem; border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    section { padding: 4rem 2rem; }
+    #accueil { padding: 7rem 2rem 3rem; }
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-photo-wrap { order: -1; }
+    .photo-ring, .hero-photo, .photo-placeholder { width: 220px; height: 220px; }
+    .hero-desc { margin: 0 auto 2rem; }
+    .hero-btns { justify-content: center; }
+    .apropos-grid { grid-template-columns: 1fr; }
+    .apropos-card { right: 0; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .exp-card { grid-template-columns: auto 1fr; }
+    .exp-date { grid-column: 2; grid-row: 1; text-align: right; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <div class="nav-logo">FLKF</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-badge">🟢 Disponible · Open to Work · Toronto, ON</div>
+      <h1 class="hero-name">Frank Laurel<br><span>Kadji Fomekon</span></h1>
+      <p class="hero-title" id="typewriter"></p>
+      <p class="hero-desc">
+        Professionnel TI bilingue (FR/EN) passionné par les systèmes, les réseaux et les technologies cloud. Du droit à l'informatique — un choix délibéré, un parcours construit.
+      </p>
+      <div class="hero-btns">
+        <a href="#projets" class="btn btn-primary"><i class="fas fa-code"></i> Voir mes projets</a>
+        <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Me contacter</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="photo-ring">
+        <!-- Remplacer par : <img class="hero-photo" src="monimages.jpeg" alt="Frank"> -->
+    <div class="hero-photo-wrap">
+        <div class="photo-ring">
+    <img class="hero-photo" src="images/monimages.jpeg" alt="Frank Laurel Kadji Fomekon">
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── À PROPOS ── -->
+<section id="apropos">
+  <div class="container">
+    <div class="apropos-grid">
+      <div class="apropos-photo reveal">
+        <!-- Remplacer par : <img class="apropos-img" src="photo2.jpg" alt="Frank"> -->
+        <div class="apropos-img-placeholder">
+          <img class="apropos-img" src="images/terrain.jpeg" alt="Frank">
+          
+        </div>
+        <div class="apropos-card">
+          <div class="apropos-card-icon">🎯</div>
+          <div>
+            <small>Objectif</small><br>
+            <strong>Junior DevOps</strong>
+          </div>
+        </div>
+      </div>
+      <div class="apropos-content reveal">
+        <p class="section-label">Qui suis-je ?</p>
+        <h2 class="section-title">Un parcours atypique,<br>une force unique</h2>
+        <div class="section-line"></div>
+        <p>Je m'appelle Frank. Je suis né au Cameroun, j'ai grandi entre les livres de droit et la curiosité de comprendre comment les systèmes fonctionnent. Cette curiosité m'a mené à un baccalauréat en droit privé — puis à une question honnête : est-ce vraiment là que je veux construire ma vie ?</p>
+        <p>La réponse m'a conduit à Toronto, et à l'informatique. Pas par défaut — par conviction. La logique, la rigueur, la résolution de problèmes : ce que j'aimais dans le droit, je le retrouve dans la technologie, en plus concret.</p>
+        <p>Aujourd'hui technicien en support TI, bilingue français-anglais, je vise le DevOps et l'ingénierie cloud. Je suis quelqu'un qui comprend les gens autant que les machines.</p>
+        <div class="qualites">
+          <span class="qualite-tag">Analytique</span>
+          <span class="qualite-tag">Bilingue FR/EN</span>
+          <span class="qualite-tag">Orienté solutions</span>
+          <span class="qualite-tag">Curieux</span>
+          <span class="qualite-tag">Rigoureux</span>
+          <span class="qualite-tag">Collaboratif</span>
+          <span class="qualite-tag">Autodidacte</span>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"><i class="fas fa-graduation-cap"></i></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2020 – 2023</div>
+              <div class="timeline-title">Baccalauréat en Droit Privé</div>
+              <div class="timeline-sub">Université Catholique d'Afrique Centrale, Cameroun</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"><i class="fas fa-briefcase"></i></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2022 – 2024</div>
+              <div class="timeline-title">Coordinateur TI & Support Technique</div>
+              <div class="timeline-sub">CAMTEL & Cabinet Maître SIMH, Cameroun</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"><i class="fas fa-plane"></i></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2024</div>
+              <div class="timeline-title">Arrivée à Toronto, Canada</div>
+              <div class="timeline-sub">Nouveau chapitre, nouvelle ambition</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"><i class="fas fa-laptop-code"></i></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2024 – 2026</div>
+              <div class="timeline-title">Techniques de l'informatique (DEC)</div>
+              <div class="timeline-sub">Collège Boréal, Toronto</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"><i class="fas fa-rocket"></i></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2026 →</div>
+              <div class="timeline-title">Junior Sysadmin / DevOps</div>
+              <div class="timeline-sub">Objectif : Cloud Engineering & AWS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPÉTENCES ── -->
+<section id="competences">
+  <div class="container">
+    <p class="section-label reveal">Ce que je maîtrise</p>
+    <h2 class="section-title reveal">Compétences techniques</h2>
+    <div class="section-line reveal"></div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-icon"><i class="fas fa-server"></i></div>
+        <h3>Systèmes d'exploitation</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Windows 10/11</span>
+          <span class="skill-tag">Windows Server</span>
+          <span class="skill-tag">Linux Ubuntu</span>
+          <span class="skill-tag">CentOS</span>
+          <span class="skill-tag">macOS</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon"><i class="fas fa-network-wired"></i></div>
+        <h3>Réseaux</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">TCP/IP</span>
+          <span class="skill-tag">DHCP</span>
+          <span class="skill-tag">DNS</span>
+          <span class="skill-tag">VLANs</span>
+          <span class="skill-tag">VPN</span>
+          <span class="skill-tag">OSPF</span>
+          <span class="skill-tag">Cisco</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Identité & Gestion</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Active Directory</span>
+          <span class="skill-tag">Microsoft Intune</span>
+          <span class="skill-tag">Microsoft 365</span>
+          <span class="skill-tag">Exchange Online</span>
+          <span class="skill-tag">SharePoint</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon"><i class="fab fa-aws"></i></div>
+        <h3>Cloud & DevOps</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS VPC</span>
+          <span class="skill-tag">EC2</span>
+          <span class="skill-tag">RDS</span>
+          <span class="skill-tag">S3</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">GitHub</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon"><i class="fas fa-code"></i></div>
+        <h3>Langages & Outils</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">PowerShell</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL/MySQL</span>
+          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">ServiceNow</span>
+          <span class="skill-tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon"><i class="fas fa-headset"></i></div>
+        <h3>Support & Infrastructure</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Help Desk L1/L2</span>
+          <span class="skill-tag">Dépannage matériel</span>
+          <span class="skill-tag">Apache/NFS</span>
+          <span class="skill-tag">Hyper-V</span>
+          <span class="skill-tag">Ansible</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJETS ── -->
+<section id="projets">
+  <div class="container">
+    <p class="section-label reveal">Ce que j'ai construit</p>
+    <h2 class="section-title reveal">Projets</h2>
+    <div class="section-line reveal"></div>
+    <div class="projets-grid">
+
+      <div class="projet-card reveal">
+        <div class="projet-img"><i class="fab fa-docker"></i></div>
+        <div class="projet-body">
+          <div class="projet-tags">
+            <span class="projet-tag">Docker</span>
+            <span class="projet-tag">NFS</span>
+            <span class="projet-tag">Linux</span>
+          </div>
+          <h3>Docker Swarm Lab (TP13)</h3>
+          <p>Déploiement d'un cluster Docker Swarm avec stockage partagé NFS et stack WordPress/MySQL. Projet collaboratif en équipe de 6 sur VMs Hyper-V.</p>
+          <div class="projet-links">
+            <a href="https://github.com/frank17art" class="projet-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="projet-card reveal">
+        <div class="projet-img"><i class="fab fa-aws"></i></div>
+        <div class="projet-body">
+          <div class="projet-tags">
+            <span class="projet-tag">AWS</span>
+            <span class="projet-tag">VPC</span>
+            <span class="projet-tag">RDS</span>
+            <span class="projet-tag">S3</span>
+          </div>
+          <h3>Infrastructure AWS — Classic Car Ltd</h3>
+          <p>Déploiement complet d'une infrastructure cloud AWS : VPC, groupes de sécurité, base de données RDS et stockage S3 pour une entreprise simulée.</p>
+          <div class="projet-links">
+            <a href="https://github.com/frank17art" class="projet-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="projet-card reveal">
+        <div class="projet-img"><i class="fas fa-robot"></i></div>
+        <div class="projet-body">
+          <div class="projet-tags">
+            <span class="projet-tag">Ansible</span>
+            <span class="projet-tag">Linux</span>
+            <span class="projet-tag">MySQL</span>
+          </div>
+          <h3>Lab Automatisation Ansible</h3>
+          <p>Configuration de playbooks Ansible pour le déploiement automatisé de MySQL, la gestion des clés SSH et l'administration d'VMs Ubuntu sous Hyper-V.</p>
+          <div class="projet-links">
+            <a href="https://github.com/frank17art" class="projet-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="projet-card reveal">
+        <div class="projet-img"><i class="fas fa-sitemap"></i></div>
+        <div class="projet-body">
+          <div class="projet-tags">
+            <span class="projet-tag">Windows Server</span>
+            <span class="projet-tag">Active Directory</span>
+            <span class="projet-tag">DHCP</span>
+          </div>
+          <h3>Infrastructure Windows Server</h3>
+          <p>Déploiement d'un domaine Active Directory (infra15.local), configuration DHCP, GPO, création d'unités organisationnelles et gestion des utilisateurs.</p>
+          <div class="projet-links">
+            <a href="https://github.com/frank17art" class="projet-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FORMATION ── -->
+<section id="formation">
+  <div class="container">
+    <p class="section-label reveal">Mon parcours académique</p>
+    <h2 class="section-title reveal">Formation</h2>
+    <div class="section-line reveal"></div>
+    <div class="formation-grid">
+
+      <div class="formation-card reveal">
+        <div class="formation-icon">🎓</div>
+        <h3>Techniques de l'informatique (DEC)</h3>
+        <div class="ecole">Collège Boréal</div>
+        <div class="annee">📍 Toronto, ON · 2024 – 2026</div>
+        <div class="cours">
+          <span class="cours-tag">Réseaux</span>
+          <span class="cours-tag">Windows Server</span>
+          <span class="cours-tag">Linux</span>
+          <span class="cours-tag">Active Directory</span>
+          <span class="cours-tag">AWS Cloud</span>
+          <span class="cours-tag">Docker</span>
+          <span class="cours-tag">SQL</span>
+          <span class="cours-tag">Cybersécurité</span>
+        </div>
+      </div>
+
+      <div class="formation-card reveal">
+        <div class="formation-icon">⚖️</div>
+        <h3>Baccalauréat en Droit Privé</h3>
+        <div class="ecole">Université Catholique d'Afrique Centrale</div>
+        <div class="annee">📍 Yaoundé, Cameroun · 2020 – 2023</div>
+        <div class="cours">
+          <span class="cours-tag">Droit des contrats</span>
+          <span class="cours-tag">Analyse juridique</span>
+          <span class="cours-tag">Rédaction professionnelle</span>
+          <span class="cours-tag">Recherche</span>
+        </div>
+      </div>
+
+      <div class="formation-card reveal">
+        <div class="formation-icon">🏅</div>
+        <h3>Certifications en cours</h3>
+        <div class="ecole">AWS & Cisco</div>
+        <div class="annee">📅 2026 — En préparation</div>
+        <div class="cours">
+          <span class="cours-tag">AWS Cloud Practitioner</span>
+          <span class="cours-tag">Cisco CCNA</span>
+          <span class="cours-tag">AWS Solutions Architect</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPÉRIENCE ── -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label reveal">Ce que j'ai accompli</p>
+    <h2 class="section-title reveal">Expérience</h2>
+    <div class="section-line reveal"></div>
+    <div class="exp-list">
+
+      <div class="exp-card reveal">
+        <div class="exp-icon"><i class="fas fa-desktop"></i></div>
+        <div>
+          <h3>Technicien Help Desk TI</h3>
+          <div class="lieu">TechnoLab Boréal — Collège Boréal</div>
+          <p>Support technique de premier niveau pour 150+ étudiants et enseignants. Gestion des tickets via ServiceNow, administration Active Directory, déploiement Microsoft 365, dépannage réseau. Taux de satisfaction : 95%.</p>
+          <span class="exp-badge">ServiceNow · AD · M365 · Réseaux</span>
+        </div>
+        <div class="exp-date">Sept. 2025<br>Avr. 2026</div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-icon"><i class="fas fa-phone-alt"></i></div>
+        <div>
+          <h3>Représentant Support Technique</h3>
+          <div class="lieu">CAMTEL (Cameroon Telecommunications)</div>
+          <p>Support client et technique de premier niveau dans un environnement télécom à fort volume. Gestion des incidents via ServiceNow, dépannage connectivité et configuration d'appareils, support bilingue FR/EN.</p>
+          <span class="exp-badge">ServiceNow · Télécoms · Bilingue</span>
+        </div>
+        <div class="exp-date">Nov. 2023<br>Sept. 2024</div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-icon"><i class="fas fa-balance-scale"></i></div>
+        <div>
+          <h3>Assistant Administratif & Coordinateur TI</h3>
+          <div class="lieu">Cabinet Maître SIMH & Partners</div>
+          <p>Coordination TI pour 10+ collaborateurs dans un cabinet juridique. Gestion des comptes Microsoft 365, dépannage des postes de travail et imprimantes, tenue des systèmes d'archivage sécurisés.</p>
+          <span class="exp-badge">Microsoft 365 · Support · Documentation</span>
+        </div>
+        <div class="exp-date">Mai 2022<br>Oct. 2023</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label reveal">Travaillons ensemble</p>
+    <h2 class="section-title reveal">Me contacter</h2>
+    <div class="section-line reveal"></div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h3>Discutons de votre projet</h3>
+        <p>Je suis disponible pour des opportunités en support TI, administration système ou coordination technologique à Toronto et partout au Canada.</p>
+        <div class="contact-links">
+          <a href="mailto:Frankkadji13@gmail.com" class="contact-link">
+            <i class="fas fa-envelope"></i> Frankkadji13@gmail.com
+          </a>
+          <a href="tel:4376027103" class="contact-link">
+            <i class="fas fa-phone"></i> (437) 602-7103
+          </a>
+          <a href="https://linkedin.com/in/frank-laurel-kadji-fomekon" class="contact-link" target="_blank">
+            <i class="fab fa-linkedin"></i> linkedin.com/in/frank-laurel-kadji-fomekon
+          </a>
+          <a href="https://github.com/frank17art" class="contact-link" target="_blank">
+            <i class="fab fa-github"></i> github.com/frank17art
+          </a>
+        </div>
+      </div>
+      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" placeholder="Jean" required>
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" placeholder="Dupont" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Courriel</label>
+          <input type="email" placeholder="jean@exemple.com" required>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Votre message..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+          <i class="fas fa-paper-plane"></i> Envoyer le message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 Frank Laurel Kadji Fomekon · Toronto, ON 🇨🇦 · Bilingue FR/EN · Conçu avec passion</p>
+</footer>
+
+<script>
+  // ── TYPEWRITER ──
+  const titles = [
+    "Étudiant en Techniques de l'informatique",
+    "Technicien Help Desk TI | Bilingue FR/EN",
+    "Passionné de Systèmes & Réseaux",
+    "Futur Junior DevOps · AWS en cours",
+    "Support TI · Active Directory · Microsoft 365"
+  ];
+  let ti = 0, ci = 0, deleting = false;
+  const tw = document.getElementById('typewriter');
+  function type() {
+    const cur = titles[ti];
+    if (!deleting) {
+      tw.textContent = cur.slice(0, ci++);
+      if (ci > cur.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      tw.textContent = cur.slice(0, ci--);
+      if (ci < 0) { deleting = false; ti = (ti + 1) % titles.length; }
+    }
+    setTimeout(type, deleting ? 40 : 70);
+  }
+  type();
+
+  // ── SCROLL PROGRESS ──
+  window.addEventListener('scroll', () => {
+    const p = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    document.getElementById('scrollProgress').style.transform = `scaleX(${p})`;
+  });
+
+  // ── REVEAL ON SCROLL ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── NAV MOBILE ──
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // ── FORM ──
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.innerHTML = '<i class="fas fa-check"></i> Message envoyé !';
+    btn.style.background = '#2ecc71';
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Envoyer le message';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // ── ACTIVE NAV ──
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
